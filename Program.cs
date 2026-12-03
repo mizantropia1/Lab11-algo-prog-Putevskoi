@@ -64,3 +64,72 @@ if (variant1 < 2) {
 
 
 
+Console.WriteLine();
+Console.WriteLine("Шаг 3. Исходный код.");
+int[] pointsPerLab = { 8, -1, 10, 9, -1, 7 };
+int sum = 0;
+
+foreach (int points in pointsPerLab) {
+    if (points < 0) {
+        continue; // -1 означает несданную работу
+    }
+    sum += points;
+}
+
+Console.WriteLine($"Сумма баллов за сданные работы: {sum}");
+
+
+
+Console.WriteLine();
+Console.WriteLine("Шаг 3. Выполненное задание.");
+int[] pointsPerLab1 = { 8, -1, 10, 9, -1, 7 };
+int sum1 = 0;
+int submitted1 = 0;
+
+foreach (int points1 in pointsPerLab1) {
+    if (points1 < 0) {
+        continue;
+    }
+    sum1 += points1;
+    submitted1++;
+}
+
+Console.WriteLine($"Сумма баллов за сданные работы: {sum1}");
+Console.WriteLine($"Количество сданных работ: {submitted1}");
+
+
+
+Console.WriteLine();
+Console.WriteLine("Шаг 4. Исходный код.");
+int[] groupIds = { 101, 104, 107, 104, 110 };
+bool hasDuplicates = false;
+
+for (int i = 0; i < groupIds.Length; i++) {
+    for (int j = i + 1; j < groupIds.Length; j++) {
+        if (groupIds[i] == groupIds[j]) {
+            hasDuplicates = true;
+            break;
+        }
+    }
+}
+
+Console.WriteLine(hasDuplicates ? "Есть повторяющиеся номера" : "Все номера уникальны");
+
+
+
+Console.WriteLine();
+Console.WriteLine("Шаг 4. Выполненное задание.");
+int[] groupIds1 = { 101, 104, 107, 104, 110 };
+bool hasDuplicates1 = false;
+for (int i = 0; i < groupIds1.Length && !hasDuplicates1; i++) {
+    for (int j = i + 1; j < groupIds1.Length; j++) {
+        if (groupIds1[i] == groupIds1[j]) {
+            Console.WriteLine($"Повторяющиеся номера зачётки: {groupIds1[i]} и {groupIds1[j]}");
+            hasDuplicates1 = true;
+            break;
+        }
+    }
+}
+if (!hasDuplicates1) {
+    Console.WriteLine("Все номера уникальны");
+}
