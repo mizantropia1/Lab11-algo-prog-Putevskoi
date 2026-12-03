@@ -130,6 +130,118 @@ for (int i = 0; i < groupIds1.Length && !hasDuplicates1; i++) {
         }
     }
 }
-if (!hasDuplicates1) {
+if (!hasDuplicates1)
+{
     Console.WriteLine("Все номера уникальны");
+}
+
+
+
+Console.WriteLine();
+Console.WriteLine("Шаг 5. Исходный код.");
+int days3 = 5;
+int lessonsPerDay3 = 6;
+bool found3 = false;
+
+for (int day3 = 1; day3 <= days3 && !found3; day3++) {
+    for (int lesson3 = 1; lesson3 <= lessonsPerDay3; lesson3++) {
+        bool isFree3 = (day3 == 3 && lesson3 == 4); // заглушка: окно только тут
+
+        if (isFree3) {
+            Console.WriteLine($"Свободный слот: день {day3}, урок {lesson3}");
+            found3 = true;
+            break;
+        }
+    }
+}
+
+if (!found3)
+{
+    Console.WriteLine("Свободных слотов нет");
+}
+
+
+
+Console.WriteLine();
+Console.WriteLine("Задача А.");
+int[] numbers2 = { 7, 14, 21, 28, 35 };
+int target2 = 28;
+int foundIndex2 = -1;
+for (int i = 0; i < numbers2.Length; i++) {
+    if (numbers2[i] == target2) {
+        foundIndex2 = i;
+        break;
+    }
+}
+Console.WriteLine(foundIndex2 >= 0 ? $"Число найдено, индекс {foundIndex2}" : "Числа нет в массиве");
+
+
+
+Console.WriteLine();
+Console.WriteLine("Задача В.");
+int[] values = { 12, 7, 8, 5, 20, 3, 10 };
+int evenSum = 0;
+
+foreach (int value in values) {
+    if (value % 2 != 0) {
+        continue;
+    }
+    evenSum += value;
+}
+
+Console.WriteLine($"Сумма чётных чисел: {evenSum}");
+
+
+
+Console.WriteLine();
+Console.Write("Введите свою фамилию: "); 
+string surname = Console.ReadLine()!.Trim(); 
+if (string.IsNullOrEmpty(surname)) { 
+Console.WriteLine("Фамилия не введена. Завершение работы."); 
+return; 
+} 
+Random rnd = new(surname.GetHashCode() + DateTime.Now.DayOfYear); 
+var assigned = Enumerable.Range(1, 10) 
+.OrderBy(_ => rnd.Next()) 
+.Take(2) 
+.OrderBy(x => x) 
+.ToList();
+Console.WriteLine($"Задачи: №{assigned[0]} и №{assigned[1]}"); 
+
+
+
+Console.WriteLine();
+Console.WriteLine("Вариант 3. Сумма без кратных трём.");
+int[] nums = { 3, 8, 9, 12, 5, 14, 6 };
+int total3 = 0;
+
+foreach (int n in nums) {
+    if (n % 3 == 0) {
+        continue;
+    }
+    total3 += n;
+}
+
+Console.WriteLine($"Сумма чисел, не кратных трём: {total3}");
+
+
+
+Console.WriteLine();
+Console.WriteLine("Вариант 8. Общий элемент двух массивов.");
+int[] mas1 = { 5, 12, 20, 33 };
+int[] mas2 = { 8, 33, 41 };
+bool flag = false;
+
+for (int i = 0; i < mas1.Length && !flag; i++) {
+    for (int j = 0; j < mas2.Length; j++) {
+        if (mas1[i] == mas2[j]) {
+            Console.WriteLine($"Общее число: {mas1[i]}");
+            flag = true;
+            break;
+        }
+    }
+}
+
+if (!flag) {
+    Console.WriteLine("Общих чисел нет");
 }
