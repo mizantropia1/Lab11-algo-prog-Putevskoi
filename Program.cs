@@ -130,7 +130,7 @@ for (int i = 0; i < groupIds1.Length && !hasDuplicates1; i++) {
         }
     }
 }
-if (!hasDuplicates1)
+if (!hasDuplicates1) 
 {
     Console.WriteLine("Все номера уникальны");
 }
@@ -242,6 +242,27 @@ for (int i = 0; i < mas1.Length && !flag; i++) {
     }
 }
 
-if (!flag) {
+if (!flag)
+{
     Console.WriteLine("Общих чисел нет");
+}
+
+
+
+Console.WriteLine();
+Console.WriteLine("Дополнительное задание. Пара чисел с заданной суммой.");
+int[] mas = { 3, 8, 2, 11, 5, 6 };
+int targetB = 13;
+bool pairFound = false;
+for (int i = 0; i < mas.Length && !pairFound; i++) {
+    for (int j = i + 1; j < mas.Length; j++) {
+        if (mas[i] + mas[j] == targetB) {
+            Console.WriteLine($"Пара с суммой {targetB}: индексы {i} и {j} (числа {mas[i]} и {mas[j]})");
+            pairFound = true;
+            break;
+        }
+    }
+}
+if (!pairFound) {
+    Console.WriteLine("Пара не найдена");
 }
